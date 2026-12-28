@@ -1,0 +1,9 @@
+# First-time setup: writes .env with random passwords and the video folder.
+# It runs in Docker, so Windows does not have to trust a downloaded script.
+name: content-factory-setup
+services:
+  setup:
+    image: redis:8-alpine
+    entrypoint: [sh, /work/infra/create-env.sh]
+    working_dir: /work
+    volumes: [".:/work"]

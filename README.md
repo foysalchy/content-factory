@@ -7,15 +7,25 @@ Turns movies and anime you have permission to use into short videos. It runs on 
 ## Start on Windows
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and open it.
-2. Download this repository and double-click `start.cmd`.
-3. Choose the folder where videos should be kept. The first start takes several minutes.
-4. Your browser opens <http://localhost:3000>. Create your account there.
+2. Download this repository as a ZIP and extract it.
+3. Open the extracted folder, the one that contains `compose.yaml`. Right-click an empty place and choose **Open in Terminal**.
+4. Run these two commands, one after the other:
+
+   ```
+   docker compose -f setup.yaml run --rm setup
+   docker compose up -d --build --wait
+   ```
+
+   The first one asks where videos should be kept. The second takes several minutes the first time.
+5. Open <http://localhost:3000> and create your account.
+
+`start.cmd` does the same with a double-click. Windows Smart App Control blocks it when it comes from a downloaded ZIP. The commands above work without turning that protection off.
 
 The first account becomes the owner. After that, new people are added in Settings.
 
 On Linux or macOS, run `./start.sh`. To keep videos in another folder, set `STORAGE_DIR` in `.env` before the first upload.
 
-Content Factory starts again with Docker Desktop. To stop it, run `docker compose stop`. To update it, download the new version and run `start.cmd` again.
+Content Factory starts again with Docker Desktop. To stop it, run `docker compose stop`. To update it, download the new version keep your `.env` file, and run the second command again.
 
 ## Good to know
 
