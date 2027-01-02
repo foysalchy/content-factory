@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14151a;
+  --color-panel: #1c1e25;
+  --color-raised: #262932;
+  --color-line: #353945;
+  --color-text: #eceae4;
+  --color-muted: #a3a5ae;
+  --color-accent: #f2b33d;
+  --color-good: #6fcf97;
+  --color-bad: #ff8a7a;
+  --color-info: #86b6ff;
+  /* Bangla and Japanese fonts that Windows, macOS and Linux already have. */
+  --font-sans: "Segoe UI", system-ui, "Nirmala UI", "Noto Sans Bengali", "Yu Gothic UI",
+    "Noto Sans JP", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-md border border-line bg-ink px-3 py-2 text-sm text-text placeholder:text-muted/70;
+  }
+}
